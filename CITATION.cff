@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Erdős Problem 623 in Lean 4: the Erdős–Hajnal set-mapping theorem below ℵ_ω"
+type: software
+authors:
+  - name: "liuhua"
+license: Apache-2.0
+repository-code: "https://github.com/liuhua3251/erdos-623-erdos-hajnal"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Erdős problems
+  - set mappings
+  - free sets
+  - Kuratowski's free-set theorem
+  - infinite combinatorics
+  - formal verification
