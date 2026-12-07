@@ -12,10 +12,12 @@ project:
     cardinality at most ℵ_n has a map G from finite subsets and natural-number indices to elements
     such that every (n + 1)-element set S contains an x with G(S \ {x}, k) = x for some k. This is
     proved by induction on n, taking the maximum of the finite set in a well-order of type ω_(n+1),
-    whose proper initial segments have cardinality at most ℵ_n. On an infinite well-ordered set,
-    f(B) := G(the n smallest elements of B, |B| − n) then has no infinite independent set: inside an
-    infinite Y the remaining elements of B are chosen in Y above the pointing set, and their number
-    encodes the index k. The result transfers to X along an injection.
+    whose proper initial segments have cardinality at most ℵ_n. On an infinite well-ordered set, let
+    f(B) be the element returned by G(the n smallest elements of B, |B| − n) when G returns an
+    element outside B, and choose an element outside B otherwise. This map satisfies f(B) ∉ B for
+    every finite B and has no infinite independent set: inside an infinite Y the remaining elements
+    of B are chosen in Y above the pointing set, and their number encodes the index k. The result
+    transfers to X along an injection.
   authors:
     - "liuhua (GitHub: liuhua3251)"
   license: "Apache-2.0"

@@ -147,12 +147,12 @@ google-deepmind/formal-conjectures (Apache-2.0).
 
 > 若集合 X 满足 ℵ₀ ≤ |X| < ℵ_ω，则存在映射 f：X 的有限子集 → X，使得对每个有限集 A 都有 f(A) ∉ A，并且 X 没有无穷独立集，即每个无穷子集 Y 都含有某个有限子集 B，使 f(B) ∈ Y。
 
-命题逐字照搬 formal-conjectures PR #8764 中的 `623.lean`。主问题（|X| = ℵ_ω 的情形）在 ZFC 中不可判定，本仓库不涉及。
+命题逐字照搬 formal-conjectures PR #8764 中的 `623.lean`。主问题（|X| = ℵ_ω 的情形）在可测基数相容的前提下独立于 ZFC（Lee 2026，Koepke 1984），本仓库不涉及。
 
 证明分三步，全程只做基数论证，没有任何有限枚举，也没有用 `decide` 或 `native_decide`：
 
 1. **带编号的 Kuratowski 引理**（`Pointing.lean`）：基数 ≤ ℵ_n 的集合上存在映射 G(有限集, 编号) ↦ 元素，使得每个 n+1 元集 S 中都有某个 x 满足 G(S∖{x}, k) = x。对 n 归纳：可数情形取单射枚举；后继步把集合良序成 ω_(n+1) 型，每个真初始段的基数都不超过 ℵ_n，再取有限集的最大元，把问题交给该最大元以下的初始段。
-2. **用集合大小编码编号**（`Encoding.lean`）：令 f(B) = G(B 中最小的 n 个元素, |B| − n)。对任一无穷集 Y，先取 n+1 个"上方还有无穷多个 Y 中元素"的点组成 S，由 G 得到 x 和 k，再在 max S 上方补 k 个 Y 中元素，得到的 B 满足 f(B) = x ∈ Y。
+2. **用集合大小编码编号**（`Encoding.lean`）：对有限集 B，若 G(B 中最小的 n 个元素, |B| − n) 返回某个不在 B 中的元素 x，则令 f(B) = x，否则在 B 外任取一个元素作为 f(B)（从而对所有有限集 B 都有 f(B) ∉ B）。对任一无穷集 Y，先取 n+1 个"上方还有无穷多个 Y 中元素"的点组成 S，由 G 得到 x ∈ S 和 k，再在 max S 上方补 k 个 Y 中元素组成 C，令 B = (S∖{x}) ∪ C，则 x ∉ B 且 B 中最小的 n 个元素恰为 S∖{x}、|B| − n = k，故 f(B) = x ∈ Y。
 3. **主定理**（`Main.lean`）：ℵ_ω 是各 ℵ_n 的上确界，所以 |X| ≤ ℵ_n 对某个 n 成立；在 (ℵ_n).ord.ToType 上构造好映射后，沿单射搬到 X 上。
 
 本地 `palomar-kit check --full --no-sandbox` 11/11 全部通过，包括串行 `--wfail` 编译、Challenge 与 Solution 的 pp.all 逐字比对、公理审计，以及 Lean、NanoDa、con-ron 三个内核的 `lake comparator`（单次 33–37 秒）。在 formal-conjectures（v4.33.1）里做的 `type_of%` 跨版本验证也通过。

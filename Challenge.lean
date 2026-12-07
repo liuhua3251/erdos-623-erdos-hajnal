@@ -26,10 +26,10 @@ public import Mathlib.SetTheory.Cardinal.Aleph
 [Erdős Problem 623](https://www.erdosproblems.com/623) asks: if $X$ has cardinality
 $\aleph_\omega$ and $f$ maps the finite subsets of $X$ to $X$ with $f(A) \notin A$ for all $A$,
 must there be an infinite $Y \subseteq X$ that is *independent*, that is, $f(B) \notin Y$ for every
-finite $B \subseteq Y$? Erdős and Hajnal [ErHa58] showed that the answer is no for every infinite
-$X$ of cardinality below $\aleph_\omega$, which is why $\aleph_\omega$ is the first open case. That
-result is recorded in `google-deepmind/formal-conjectures` as the `research solved` variant
-`Erdos623.erdos_623.variants.lt_aleph_omega` and is stated here.
+finite $B \subseteq Y$? Erdős and Hajnal [ErHa58] showed that the answer is no for every infinite $X$ of cardinality below
+$\aleph_\omega$ (whereas $|X| = \aleph_\omega$ is independent of ZFC if a measurable cardinal is
+consistent). That result is recorded in `google-deepmind/formal-conjectures` as the `research solved`
+variant `Erdos623.erdos_623.variants.lt_aleph_omega` and is stated here.
 
 The statement below is copied verbatim, in name and in type, from
 `FormalConjectures/ErdosProblems/623.lean` of `google-deepmind/formal-conjectures` (pull request
